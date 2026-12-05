@@ -1,59 +1,248 @@
 <!DOCTYPE html>
-<html>
-    <head lang="eng">
-        <title>about_mama's restuarant</title>
-          <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <style>
-            body{
-                background-color: #fff8f0;
-                font-family: Arial;
-                text-align: center;
-                margin: 0;
+<html lang="en">
+
+<head>
+
+    <title>About Mama's Restaurant</title>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f5f2e9;
+            font-family: Arial, sans-serif;
+            color: #183c32;
+            padding: 30px 15px;
+        }
+
+        /* Main container */
+
+        .container {
+            max-width: 850px;
+            margin: 30px auto;
+            background: white;
+            padding: 45px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(24, 60, 50, 0.12);
+            text-align: center;
+        }
+
+        /* Heading */
+
+        h1 {
+            color: #183c32;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: #d97706;
+        }
+
+        /* Paragraphs */
+
+        p {
+            color: #68766c;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        /* Why choose us */
+
+        h2 {
+            color: #183c32;
+            margin: 35px 0 20px;
+            font-size: 25px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 25px 0 35px;
+        }
+
+        .feature {
+            background: #f5f2e9;
+            padding: 22px 12px;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            background: #e9eee7;
+        }
+
+        .feature h3 {
+            color: #183c32;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            font-size: 13px;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* Buttons */
+
+        .btn {
+            display: inline-block;
+            background: #d97706;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #183c32;
+            transform: translateY(-3px);
+        }
+
+        .back {
+            display: block;
+            margin-top: 25px;
+            color: #183c32;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            color: #d97706;
+        }
+
+        /* Mobile responsiveness */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 15px 10px;
             }
-            h1{
-                color: #e67e22;
-                font-size: 35px;
+
+            .container {
+                padding: 25px 18px;
+                margin: 15px auto;
             }
-            p{
-                color: #555;
-                font-size: 18px;
-                line-height: 1.6;
+
+            h1 {
+                font-size: 28px;
             }
-            .box{
-                background: white;
-                padding: 30px;
-                margin: 30px;
-                border-radius: 20px;
-                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+
+            h2 {
+                font-size: 21px;
             }
-            .btn{
-                background: #e67e22;
-                color: white;
-                padding: 12px 25px;
-                border-radius: 25px;
-                text-decoration: none;
-                font-weight: bold;
+
+            p {
+                font-size: 14px;
             }
-        </style>
-    </head>
-    <body>
-        <div class="box">
-        <h1>About Mama's restuarant</h1>
-        <p>Welcome to Mama's restuarant. We serve delicious meals made with love 
-            Good Food, Good Mood
+
+            .features {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>
+            About <span class="highlight">Mama's Restaurant</span>
+        </h1>
+
+        <p>
+            Welcome to Mama's Restaurant, where great food
+            meets great moments. We serve delicious meals
+            prepared with love, care and passion.
         </p>
-        <p>We use fresh ingredients every day.
-            From Grilled Chicken to Nshima, We cook like home
+
+        <p>
+            We believe that every meal should be special.
+            That's why we use fresh ingredients and prepare
+            our dishes to bring you the comforting taste
+            of home.
         </p>
+
+        <p>
+            From grilled chicken to traditional Nshima,
+            there's something delicious waiting for you.
+        </p>
+
+
         <h2>Why Choose Us?</h2>
-        <p>1. Fresh food Everyday</p>
-        <p>2. Made With love</p>
-        <p>3. Fast Service</p>
-        <br>
-        <a class="btn" href="menu.html">See Our Menu</a><br>
-        <br>
+
+
+        <div class="features">
+
+            <div class="feature">
+
+                <h3>Fresh Ingredients</h3>
+
+                <p>
+                    We prepare our meals using fresh
+                    ingredients every day.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>Made With Love</h3>
+
+                <p>
+                    Every meal is prepared with care
+                    and passion.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>Great Service</h3>
+
+                <p>
+                    We aim to make every dining
+                    experience enjoyable.
+                </p>
+
+            </div>
+
         </div>
-        <a href="Restuarant_web.html">Go Back Home</a>
-    </body>
+
+
+        <a class="btn" href="menu.html">
+            Explore Our Menu →
+        </a>
+
+
+        <a class="back" href="index.html">
+            ← Go Back Home
+        </a>
+
+    </div>
+
+</body>
+
 </html>

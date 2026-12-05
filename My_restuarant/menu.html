@@ -1,201 +1,362 @@
 <!DOCTYPE html>
-<html>
-    <head lang="en">
-           <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <style>
-            img{
-                height: 200px;
-                width: 150px;
-                border-radius: 8px;
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mama's Restaurant - Menu</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f5f2e9;
+            font-family: Arial, sans-serif;
+            padding: 30px 20px;
+        }
+
+        /* Menu heading */
+
+        .menu {
+            text-align: center;
+            padding: 25px 10px 35px;
+            color: #183c32;
+        }
+
+        .menu h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .menu > p {
+            color: #68766c;
+            font-size: 16px;
+        }
+
+        /* Food grid */
+
+        .food_container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 280px));
+            justify-content: center;
+            gap: 30px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        /* Food cards */
+
+        .food-card {
+            width: 100%;
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(24, 60, 50, 0.12);
+            transition: 0.3s;
+        }
+
+        .food-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(24, 60, 50, 0.2);
+        }
+
+        .food-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Food information */
+
+        .card-content {
+            padding: 16px;
+            background-color: white;
+            color: #183c32;
+        }
+
+        .food-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .food-info h3 {
+            font-size: 17px;
+        }
+
+        .food-info p {
+            font-size: 14px;
+            font-weight: bold;
+            color: #d97706;
+            white-space: nowrap;
+        }
+
+        .card-content > p {
+            color: #68766c;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        /* Order button */
+
+        .order-btn {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            background-color: #d97706;
+            color: white;
+            padding: 12px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .order-btn:hover {
+            background-color: #183c32;
+        }
+
+        /* Back home button */
+
+        .back-home {
+            display: block;
+            width: fit-content;
+            margin: 35px auto 10px;
+            padding: 12px 25px;
+            background-color: #183c32;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+
+        .back-home:hover {
+            background-color: #d97706;
+        }
+
+        /* Mobile responsiveness */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 15px 10px;
             }
-            .menu{
-                text-align: center;
-                padding: 40px 20px;
-                color: white;
-                font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+
+            .menu h1 {
+                font-size: 29px;
             }
-            .food_container{
-                display: grid;
-                grid-template-columns: repeat(3, 280px);
-                justify-content: center;
-                gap: 75px;
-            }
-            .food-card{
-                width: 250px;
-                padding: 0px;
-                background-color: #fff;
-                border-radius: 15px;
-                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-                background-color: burlywood;
-            }
-            .food-card img{
-                width: 100%;
-                height: 200px;
-                object-fit: cover;
-                border-radius: 12px;
-                display: block;
-            }
-            .food-info{
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                color: white;
-                font-size: 15px;
-                margin: 0;
-            }
-            .card-content{
-                background-color: #3b210d;
-                padding: 15px;
-                color: white;
-                border-radius: 0 0 15px 15px;
-            }
-            .food-info h3,
-            .food-info p{
-                margin: 0;
-            }
-            .card-content > p{
-                text-align: left;
+
+            .menu > p {
                 font-size: 14px;
-                line-height: 1.5;
             }
-            .card-content .order-btn{
-                display: block;
-                text-align: center;
-                text-decoration: none;
-                width: auto;
-                margin-top: 10;
-                border-radius: 25px;
-                background-color: #ff7900;
-                color: white;
-                cursor: pointer;
+
+            .food_container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 15px;
+            }
+
+            .food-card img {
+                height: 140px;
+            }
+
+            .card-content {
                 padding: 10px;
             }
-            .card-content .order-btn:hover{
-                background-color: cadetblue;
-            }
-            body{
-                background-color: lightslategrey;
-            }
-            .Btn{
-                color: white;
-                padding: 8px;
-                border-radius: 35px;
-                text-decoration: none;
-                background-color: crimson;
-            }
-            @media(max-width:600px){
-                .menu{
-                    grid-template-columns: repeat(2, 1fr);
-                    gap: 10px;
-                    padding: 10px;
-                }
-                .menu .food-card img{
-                    height: 130px;
-                }
-            }
-        </style>
-        <meta meta name="viewport" content="width=device-width, initial-scale=1.0">
-    </head>
-    <body>
-        <section class="menu">
-            <h1>Our Menu</h1>
-            <p>Explore Our Delicious meals made with love.</p>
-            <div class="food_container">
-                <div class="food-card">
-                    <img src="food.5.png" alt="meat.png">
 
-                    <div class="card-content">
-                   <div class="food-info">
+            .food-info {
+                flex-wrap: wrap;
+            }
+
+            .food-info h3 {
+                font-size: 14px;
+            }
+
+            .food-info p {
+                font-size: 12px;
+            }
+
+            .card-content > p {
+                font-size: 12px;
+            }
+
+            .order-btn {
+                font-size: 13px;
+                padding: 10px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <section class="menu">
+
+        <h1>Our Menu</h1>
+
+        <p>Explore our delicious meals made with love.</p>
+
+    </section>
+
+    <div class="food_container">
+
+        <!-- Food 1 -->
+
+        <div class="food-card">
+
+            <img src="food.5.png" alt="Grilled Meat">
+
+            <div class="card-content">
+
+                <div class="food-info">
                     <h3>Grilled Meat</h3>
-                     <p>Price K150.99</p>
-                   </div>
-                    <p>delicious Grilled Meat served With Rice.</p>
-                    <a href="https://wa.me/260765927757?text=hello%2c%20I%20want%to%20order%20grilled%20meat"
-                    class="order-btn" target="_blank">Order now</a>
-                    </div>
+                    <p>K150.99</p>
                 </div>
 
-              
-                  <div class="food-card">
-                    <img src="food.7.png" alt="Gchicken.png">
+                <p>Delicious grilled meat served with rice.</p>
 
-                    <div class="card-content">
-                   <div class="food-info">
+                <a href="https://wa.me/260765927757?text=Hello%2C%20I%20want%20to%20order%20Grilled%20Meat"
+                class="order-btn" target="_blank" rel="noopener">
+                    Order Now →
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- Food 2 -->
+
+        <div class="food-card">
+
+            <img src="food.7.png" alt="Grilled Chicken">
+
+            <div class="card-content">
+
+                <div class="food-info">
                     <h3>Grilled Chicken</h3>
-                     <p>Price K200.99</p>
-                   </div>
-                    <p>Grilled Chicken Served With Rice And Appertizers.</p>
-                    <a href="https://wa.me/260765927757?text=hello%2c%20I%20want%to%20order%20grilled%20chicken"
-                    class="order-btn" target="_blank">Order now</a>
-                    </div>
-                </div>
-            
-              <div class="food-card">
-                    <img src="food.2.png" alt="Fchicken.png">
-
-                    <div class="card-content">
-                   <div class="food-info">
-                    <h3>Fried chicken</h3>
-                     <p>Price K250.99</p>
-                   </div>
-                    <p>Fried Chicken Served With Rice and Appertizers.</p>
-                    <a href="https://wa.me/260765927757?text=hello%2c%20I%20want%to%20order%20grilled%20chicken"
-                    class="order-btn" target="_blank">Order now</a>
-                    </div>
+                    <p>K200.99</p>
                 </div>
 
+                <p>Grilled chicken served with rice and appetizers.</p>
 
-                 <div class="food-card">
-                    <img src="food.4.png" alt="Gmeat.png">
-                    <div class="card-content">
-                   <div class="food-info">
-                    <h3>Grilled meat</h3>
-                     <p>Price K300.99</p>
-                   </div>
-                    <p>Grilled meat Served With Rice and Appertizers.</p>
-                    <a href="https://wa.me/260765927757?text=hello%2c%20I%20want%to%20order%20grilled%20Meat%20with%20Appetizers"
-                    class="order-btn" target="_blank">Order now</a>
-                    </div>
+                <a href="https://wa.me/260765927757?text=Hello%2C%20I%20want%20to%20order%20Grilled%20Chicken"
+                class="order-btn" target="_blank" rel="noopener">
+                    Order Now →
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- Food 3 -->
+
+        <div class="food-card">
+
+            <img src="food.2.png" alt="Fried Chicken">
+
+            <div class="card-content">
+
+                <div class="food-info">
+                    <h3>Fried Chicken</h3>
+                    <p>K250.99</p>
                 </div>
 
-                 <div class="food-card">
-                    <img src="food.6.png" alt="Gmeat.png">
-                    <div class="card-content">
-                   <div class="food-info">
-                    <h3>Grilled chicken</h3>
-                     <p>Price K170.99.</p>
-                   </div>
-                    <p>Grilled Chicken Served With Rice and Appertizers.</p>
-                    <a href="https://wa.me/260765927757?text=hello%2c%20I%20want%to%20order%20grilled%20Meat%20with%20Appetizers"
-                    class="order-btn" target="_blank">Order now</a>
-                    </div>
+                <p>Fried chicken served with rice and appetizers.</p>
+
+                <a href="https://wa.me/260765927757?text=Hello%2C%20I%20want%20to%20order%20Fried%20Chicken"
+                class="order-btn" target="_blank" rel="noopener">
+                    Order Now →
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- Food 4 -->
+
+        <div class="food-card">
+
+            <img src="food.4.png" alt="Grilled Meat with Appetizers">
+
+            <div class="card-content">
+
+                <div class="food-info">
+                    <h3>Grilled Meat</h3>
+                    <p>K300.99</p>
                 </div>
 
+                <p>Grilled meat served with rice and appetizers.</p>
 
-                 <div class="food-card">
-                    <img src="food.3.png" alt="Gmeat.png">
-                    <div class="card-content">
-                   <div class="food-info">
-                    <h3>grilled meat</h3>
-                     <p>Price K300.99</p>
-                   </div>
-                    <p>Grilled meat Served With Rice and Appertizers.</p>
-                    <a href="https://wa.me/260765927757?text=hello%2c%20I%20want%to%20order%20grilled%20Meat%20with%20Appetizers"
-                    class="order-btn" target="_blank">Order now</a>
-                    </div>
+                <a href="https://wa.me/260765927757?text=Hello%2C%20I%20want%20to%20order%20Grilled%20Meat%20with%20Appetizers"
+                class="order-btn" target="_blank" rel="noopener">
+                    Order Now →
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- Food 5 -->
+
+        <div class="food-card">
+
+            <img src="food.6.png" alt="Grilled Chicken">
+
+            <div class="card-content">
+
+                <div class="food-info">
+                    <h3>Grilled Chicken</h3>
+                    <p>K170.99</p>
                 </div>
-                <a href="Restuarant_web.html" class="Btn">Go Back Home</a>
+
+                <p>Grilled chicken served with rice and appetizers.</p>
+
+                <a href="https://wa.me/260765927757?text=Hello%2C%20I%20want%20to%20order%20Grilled%20Chicken"
+                class="order-btn" target="_blank" rel="noopener">
+                    Order Now →
+                </a>
+
             </div>
+        </div>
 
 
+        <!-- Food 6 -->
+
+        <div class="food-card">
+
+            <img src="food.3.png" alt="Grilled Meat">
+
+            <div class="card-content">
+
+                <div class="food-info">
+                    <h3>Grilled Meat</h3>
+                    <p>K300.99</p>
+                </div>
+
+                <p>Grilled meat served with rice and appetizers.</p>
+
+                <a href="https://wa.me/260765927757?text=Hello%2C%20I%20want%20to%20order%20Grilled%20Meat%20with%20Appetizers"
+                class="order-btn" target="_blank" rel="noopener">
+                    Order Now →
+                </a>
 
             </div>
+        </div>
 
-            </div>
-            </div>
-            </div>
-            </div>
-        </section>
-    </body>
+    </div>
+
+    <a href="index.html" class="back-home">
+        ← Go Back Home
+    </a>
+
+</body>
 </html>

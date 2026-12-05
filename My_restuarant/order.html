@@ -1,83 +1,297 @@
 <!DOCTYPE html>
-<html>
-    <head lang="en">
-        <title>Make Order</title>
-            <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <style>
-            body{
-                font-family: arial;
-                background: lightslategray;
-                margin: 0;
-                padding: 20px;
-            }
-            h2{
-                text-align: center;
-            }
-            form{
-                background: white;
-                max-width: 450px;
-                margin: auto;
-                padding: 35px;
-                border-radius: 12px;
-            }
-            label{
-                font-weight: bold;
-            }
-            input, select, textarea{
-                width: 100%;
-                padding: 12px;
-                margin: 8px 0 15px 0;
-                border: 1px solid #ddd;
-                border-radius: 8px;
-            }
-            button{
-                width: 100%;
-                padding: 15px;
-                background: green;
-                color: white;
-                border: none;
-                border-radius: 8px;
-                font-size: 16px;
-                font-weight: bold;
-            }
-            a{
-                display: block;
-                text-align: center;
-                margin-top: 15px;
-                color: black;
-            }
-        </style>   
-    </head>
-    <body>
-        <h2>Make Order</h2>
-        <p style="text-align: center;">Fill this and will call you</p>
+<html lang="en">
 
-        <form action="https://wa.me/260765927757" method="get" target="_blank">
-            <label for="name">Your name</label>
-            <input type="text" name="text" placeholder="john doe" required>
-            <label for="phone">Phone Number</label>
-            <input type="text" placeholder="0762347820" required>
-            <label for="meal">Choose Meal</label>
-            <select name="meal" id="meal">
-                <option value="chicken">Chicken and Chips -K80</option>
-                <option value="beef">Beef Burger - K65</option>
-                <option value="pizza">Pizza -K120</option>
-                <option value="sharw">Sharwama -K70</option>
-                <option value="Rchicken">Fried Rice and Chicken -K90</option>
-            </select>
-            <label for="quantity">Quantity</label>
-            <input type="number" value="1" min="1">
-            <label for="dliv">Delivery Or Pickup</label>
-            <select name="deliv" id="pickup">
-                <option value="pickup">Pickup</option>
-                <option value="delivKtk">Delivery -Kitwe</option>
-                <option value="delivLya">Delivery -Luanshya</option>
-            </select>
-            <label for="location">Your location/Note</label>
-            <textarea name="location" id="location" placeholder="Where should we deliver?"></textarea>
-            <button type="submit">Place Order on WhatsApp</button>
-            <a href="menu.html">Back to Menu</a>
-        </form>
-    </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mama's Restaurant - Make Order</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f2e9;
+            padding: 30px 15px;
+            color: #183c32;
+        }
+
+        /* Page heading */
+
+        .heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .heading h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #68766c;
+            font-size: 15px;
+        }
+
+        /* Order form */
+
+        form {
+            background: white;
+            max-width: 480px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(24, 60, 50, 0.12);
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+            font-size: 14px;
+            color: #183c32;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 18px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            outline: none;
+            background: #fafaf7;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #183c32;
+            box-shadow: 0 0 4px rgba(24, 60, 50, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        /* Submit button */
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #d97706;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #183c32;
+            transform: translateY(-2px);
+        }
+
+        /* Back link */
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #183c32;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            color: #d97706;
+        }
+
+        /* Mobile */
+
+        @media (max-width: 500px) {
+
+            body {
+                padding: 20px 12px;
+            }
+
+            form {
+                padding: 22px 18px;
+            }
+
+            .heading h2 {
+                font-size: 27px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="heading">
+
+        <h2>Make Your Order</h2>
+
+        <p>Fresh meals made with love. Order yours today!</p>
+
+    </div>
+
+
+    <form id="orderForm">
+
+        <label for="name">Your Name</label>
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Enter your name"
+            required
+        >
+
+
+        <label for="phone">Phone Number</label>
+
+        <input
+            type="tel"
+            id="phone"
+            placeholder="Enter your phone number"
+            required
+        >
+
+
+        <label for="meal">Choose Your Meal</label>
+
+        <select id="meal" required>
+
+            <option value="">Select a meal</option>
+
+            <option value="Chicken and Chips - K80">
+                Chicken and Chips - K80
+            </option>
+
+            <option value="Beef Burger - K65">
+                Beef Burger - K65
+            </option>
+
+            <option value="Pizza - K120">
+                Pizza - K120
+            </option>
+
+            <option value="Shawarma - K70">
+                Shawarma - K70
+            </option>
+
+            <option value="Fried Rice and Chicken - K90">
+                Fried Rice and Chicken - K90
+            </option>
+
+        </select>
+
+
+        <label for="quantity">Quantity</label>
+
+        <input
+            type="number"
+            id="quantity"
+            value="1"
+            min="1"
+            required
+        >
+
+
+        <label for="delivery">Delivery or Pickup</label>
+
+        <select id="delivery" required>
+
+            <option value="Pickup">Pickup</option>
+
+            <option value="Delivery - Kitwe">
+                Delivery - Kitwe
+            </option>
+
+            <option value="Delivery - Luanshya">
+                Delivery - Luanshya
+            </option>
+
+        </select>
+
+
+        <label for="location">Your Location / Notes</label>
+
+        <textarea
+            id="location"
+            placeholder="Where should we deliver your order?"
+        ></textarea>
+
+
+        <button type="submit">
+            Place Order on WhatsApp →
+        </button>
+
+
+        <a href="menu.html" class="back">
+            ← Back to Menu
+        </a>
+
+    </form>
+
+
+    <script>
+
+        const form = document.getElementById("orderForm");
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("name").value;
+
+            const phone = document.getElementById("phone").value;
+
+            const meal = document.getElementById("meal").value;
+
+            const quantity = document.getElementById("quantity").value;
+
+            const delivery = document.getElementById("delivery").value;
+
+            const location = document.getElementById("location").value;
+
+            const message =
+                `Hello Mama's Restaurant!
+
+Name: ${name}
+Phone: ${phone}
+Meal: ${meal}
+Quantity: ${quantity}
+Order Type: ${delivery}
+Location/Notes: ${location}
+
+I would like to place this order. Thank you!`;
+
+            const whatsappURL =
+                "https://wa.me/260765927757?text=" +
+                encodeURIComponent(message);
+
+            window.open(whatsappURL, "_blank");
+
+        });
+
+    </script>
+
+</body>
 </html>
